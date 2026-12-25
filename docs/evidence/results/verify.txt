@@ -1,0 +1,9 @@
+frontend -> product-service: ok
+frontend -> order-service: ok
+order-service -> product-service: ok
+web page from outside the cluster: ok
+order placed through all services: ok
+pod "postgres-55bc6bc98d-xxjh7" deleted from shop namespace
+Waiting for deployment "postgres" rollout to finish: 0 of 1 updated replicas are available...
+deployment "postgres" successfully rolled out
+orders kept after the database pod was replaced (PV/PVC): ok

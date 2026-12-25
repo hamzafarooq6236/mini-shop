@@ -1,0 +1,13 @@
+Before:
+NAME                        READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+frontend-54466445d7-9j9q9   1/1     Running   0          18s   10.244.0.63   minikube   <none>           <none>
+frontend-54466445d7-npb29   1/1     Running   0          34s   10.244.0.59   minikube   <none>           <none>
+Warning: Immediate deletion does not wait for confirmation that the running resource has been terminated. The resource may continue to run on the cluster indefinitely.
+pod "frontend-54466445d7-9j9q9" force deleted from shop namespace
+Replacement pod ready after 3008 ms
+After:
+NAME                        READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+frontend-54466445d7-npb29   1/1     Running   0          37s   10.244.0.59   minikube   <none>           <none>
+frontend-54466445d7-vzdcb   1/1     Running   0          3s    10.244.0.67   minikube   <none>           <none>
+Requests during the failure: 42, failed: 0
+Application available after recovery: yes

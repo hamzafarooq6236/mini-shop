@@ -1,0 +1,39 @@
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/frontend          2/2     2            2           9m8s
+deployment.apps/order-service     2/2     2            2           9m7s
+deployment.apps/postgres          1/1     1            1           9m7s
+deployment.apps/product-service   2/2     2            2           9m7s
+
+NAME                      TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+service/frontend          NodePort    10.98.96.27      <none>        8000:30080/TCP   9m8s
+service/order-service     ClusterIP   10.101.230.181   <none>        8000/TCP         9m7s
+service/postgres          ClusterIP   10.108.122.58    <none>        5432/TCP         9m7s
+service/product-service   ClusterIP   10.97.213.25     <none>        8000/TCP         9m7s
+
+NAME                                                  REFERENCE                    TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/frontend          Deployment/frontend          cpu: 3%/60%   2         5         2          9m7s
+horizontalpodautoscaler.autoscaling/order-service     Deployment/order-service     cpu: 4%/60%   2         5         2          9m7s
+horizontalpodautoscaler.autoscaling/product-service   Deployment/product-service   cpu: 4%/60%   2         5         2          9m7s
+
+NAME                                 STATUS   VOLUME             CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/postgres-pvc   Bound    shop-postgres-pv   1Gi        RWO            manual         <unset>                 9m7s
+
+NAME                                   READY   STATUS    RESTARTS   AGE
+pod/frontend-69f7568c74-mfzs6          1/1     Running   0          8m17s
+pod/frontend-69f7568c74-vkztg          1/1     Running   0          8m23s
+pod/order-service-644b86c596-dgcg9     1/1     Running   0          9m7s
+pod/order-service-644b86c596-zqq4p     1/1     Running   0          8m52s
+pod/postgres-55bc6bc98d-ndwfr          1/1     Running   0          8m41s
+pod/product-service-74bddf9968-gcnsk   1/1     Running   0          9m7s
+pod/product-service-74bddf9968-m7594   1/1     Running   0          5m22s
+NAME               CAPACITY   ACCESS MODES   RECLAIM POLICY   STATUS   CLAIM               STORAGECLASS   VOLUMEATTRIBUTESCLASS   REASON   AGE
+shop-postgres-pv   1Gi        RWO            Retain           Bound    shop/postgres-pvc   manual         <unset>                          9m7s
+NAME                                 READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/grafana              1/1     1            1           8m3s
+deployment.apps/kube-state-metrics   1/1     1            1           8m4s
+deployment.apps/prometheus           1/1     1            1           8m3s
+
+NAME                         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)          AGE
+service/grafana              NodePort    10.98.160.204   <none>        3000:30300/TCP   8m3s
+service/kube-state-metrics   ClusterIP   10.108.188.6    <none>        8080/TCP         8m4s
+service/prometheus           NodePort    10.102.225.98   <none>        9090:30900/TCP   8m3s

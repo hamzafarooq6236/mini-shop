@@ -1,0 +1,4 @@
+cadvisor: 1 up
+kube-state-metrics: 1 up
+prometheus: 1 up
+shop: 6 up
