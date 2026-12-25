@@ -59,7 +59,8 @@ This installs Docker, Minikube, Jenkins, the plugins, the DockerHub credential a
 **4. Webhook.** In the GitHub repository open Settings > Webhooks > Add webhook. Use the URL
 `http://<public IP>:8080/github-webhook/`, content type `application/json`, and the push event.
 
-**5. Run.** Push a commit, or press *Build with Parameters* in Jenkins.
+**5. Run.** Push a commit, or press *Build Now* in Jenkins. After the first run the button becomes
+*Build with Parameters*, where you can change the cleanup delay.
 
 **6. Open the app and dashboards.** Minikube is reachable only from the instance, so use an SSH tunnel:
 
@@ -100,5 +101,7 @@ time for screenshots.
 | 7a, 7b | Prometheus, Grafana, dashboard | `k8s/monitoring`, `scripts/deploy-monitoring.sh` |
 | 7c | Locust load levels, before and after scaling | `load/locustfile.py`, `scripts/load-test.sh` |
 | 8 | Delay, then remove containers, images and resources | *Cleanup*, `scripts/cleanup.sh` |
+
+The written report is in `docs/report.docx`.
 
 Every measurement script writes to `results/`, which Jenkins archives with the build.

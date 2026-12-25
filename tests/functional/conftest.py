@@ -35,3 +35,15 @@ def pytest_runtest_makereport(item, call):
         driver.save_screenshot(str(SCREENSHOTS / f"{item.name}-{report.when}.png"))
         image = pytest_html.extras.png(driver.get_screenshot_as_base64())
         report.extras = [*getattr(report, "extras", []), image]
+
+
+def pytest_html_report_title(report):
+    report.title = "Mini Shop functional tests"
+
+
+def pytest_html_results_summary(prefix, summary, postfix):
+    # Jenkins shows reports in a sandbox without browser storage, which the report's script needs.
+    prefix.append(
+        "<script>try { sessionStorage } catch { Object.defineProperty(window, 'sessionStorage', "
+        "{ value: { getItem: () => null, setItem() {} } }) }</script>"
+    )

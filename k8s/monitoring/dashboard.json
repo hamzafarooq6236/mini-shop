@@ -366,8 +366,7 @@
             "fillOpacity": 0,
             "showPoints": "never",
             "lineInterpolation": "linear",
-            "spanNulls": false,
-            "axisSoftMax": 1
+            "spanNulls": false
           }
         },
         "overrides": [
@@ -485,8 +484,7 @@
             "fillOpacity": 0,
             "showPoints": "never",
             "lineInterpolation": "linear",
-            "spanNulls": false,
-            "axisSoftMax": 1
+            "spanNulls": false
           }
         },
         "overrides": [
@@ -604,8 +602,7 @@
             "fillOpacity": 0,
             "showPoints": "never",
             "lineInterpolation": "linear",
-            "spanNulls": false,
-            "axisSoftMax": 1
+            "spanNulls": false
           }
         },
         "overrides": [
@@ -723,8 +720,7 @@
             "fillOpacity": 0,
             "showPoints": "never",
             "lineInterpolation": "stepAfter",
-            "spanNulls": false,
-            "axisSoftMax": 1
+            "spanNulls": false
           },
           "decimals": 0
         },
@@ -843,8 +839,7 @@
             "fillOpacity": 0,
             "showPoints": "never",
             "lineInterpolation": "linear",
-            "spanNulls": false,
-            "axisSoftMax": 1
+            "spanNulls": false
           },
           "decimals": 0
         },
@@ -963,8 +958,7 @@
             "fillOpacity": 0,
             "showPoints": "never",
             "lineInterpolation": "stepAfter",
-            "spanNulls": false,
-            "axisSoftMax": 1
+            "spanNulls": false
           },
           "decimals": 0
         },
@@ -1083,8 +1077,7 @@
             "fillOpacity": 0,
             "showPoints": "never",
             "lineInterpolation": "linear",
-            "spanNulls": false,
-            "axisSoftMax": 1
+            "spanNulls": false
           },
           "decimals": 2
         },
@@ -1203,8 +1196,7 @@
             "fillOpacity": 0,
             "showPoints": "never",
             "lineInterpolation": "linear",
-            "spanNulls": false,
-            "axisSoftMax": 1
+            "spanNulls": false
           }
         },
         "overrides": [
@@ -1322,8 +1314,7 @@
             "fillOpacity": 0,
             "showPoints": "never",
             "lineInterpolation": "linear",
-            "spanNulls": false,
-            "axisSoftMax": 1
+            "spanNulls": false
           },
           "decimals": 0
         },
