@@ -1,0 +1,60 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: One Ubuntu 24.04 EC2 instance for Jenkins, Docker and Minikube (default VPC)
+
+Parameters:
+  KeyName:
+    Type: AWS::EC2::KeyPair::KeyName
+    Description: Existing key pair for SSH
+  MyCidr:
+    Type: String
+    Description: Your own public address, for example 203.0.113.7/32
+    AllowedPattern: '^(\d{1,3}\.){3}\d{1,3}/\d{1,2}$'
+  InstanceType:
+    Type: String
+    Default: m7i-flex.large
+    Description: 2 vCPU and 8 GB, the largest type the AWS Free plan allows
+  ImageId:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id
+
+Resources:
+  SecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: SSH and Jenkins from one address, webhooks from GitHub
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 22, ToPort: 22, CidrIp: !Ref MyCidr, Description: SSH }
+        - { IpProtocol: tcp, FromPort: 8080, ToPort: 8080, CidrIp: !Ref MyCidr, Description: Jenkins }
+        # GitHub webhook senders: the "hooks" list at https://api.github.com/meta
+        - { IpProtocol: tcp, FromPort: 8080, ToPort: 8080, CidrIp: 192.30.252.0/22, Description: GitHub }
+        - { IpProtocol: tcp, FromPort: 8080, ToPort: 8080, CidrIp: 185.199.108.0/22, Description: GitHub }
+        - { IpProtocol: tcp, FromPort: 8080, ToPort: 8080, CidrIp: 140.82.112.0/20, Description: GitHub }
+        - { IpProtocol: tcp, FromPort: 8080, ToPort: 8080, CidrIp: 143.55.64.0/20, Description: GitHub }
+        - { IpProtocol: tcp, FromPort: 8080, ToPort: 8080, CidrIp: 9.234.106.48/28, Description: GitHub }
+        - { IpProtocol: tcp, FromPort: 8080, ToPort: 8080, CidrIp: 9.234.98.160/28, Description: GitHub }
+        - { IpProtocol: tcp, FromPort: 8080, ToPort: 8080, CidrIp: 9.234.98.176/28, Description: GitHub }
+
+  Instance:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref ImageId
+      InstanceType: !Ref InstanceType
+      KeyName: !Ref KeyName
+      SecurityGroupIds: [!GetAtt SecurityGroup.GroupId]
+      MetadataOptions:
+        HttpTokens: required
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs: { VolumeSize: 40, VolumeType: gp3, Encrypted: true }
+      Tags:
+        - { Key: Name, Value: mini-shop-jenkins }
+
+  # A fixed address, so the GitHub webhook still works after the instance is stopped and started.
+  Address:
+    Type: AWS::EC2::EIP
+    Properties:
+      InstanceId: !Ref Instance
+
+Outputs:
+  PublicIp:
+    Value: !Ref Address

@@ -1,0 +1,62 @@
+# ${PREFIX} and ${TAG} are filled in by scripts/deploy.sh with the image this build pushed.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: shop
+spec:
+  # No `replicas`: the HorizontalPodAutoscaler owns that number.
+  selector:
+    matchLabels: { app: frontend }
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels: { app: frontend }
+      annotations:
+        prometheus.io/scrape: "true"
+    spec:
+      containers:
+        - name: frontend
+          image: ${PREFIX}/shop-frontend:${TAG}
+          ports:
+            - containerPort: 8000
+          env:
+            - name: SECRET_KEY
+              valueFrom:
+                secretKeyRef: { name: shop-secrets, key: session-key }
+            - name: PRODUCT_URL
+              value: http://product-service:8000
+            - name: ORDER_URL
+              value: http://order-service:8000
+          readinessProbe:
+            httpGet: { path: /healthz, port: 8000 }
+            periodSeconds: 3
+            timeoutSeconds: 5
+          livenessProbe: # slow to react on purpose: a busy pod is not a dead pod
+            httpGet: { path: /healthz, port: 8000 }
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          lifecycle:
+            preStop: # keep serving until the Service stops sending traffic here
+              exec: { command: [sleep, "5"] }
+          resources:
+            requests: { cpu: 50m, memory: 96Mi }
+            limits: { cpu: 150m, memory: 256Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend
+  namespace: shop
+spec:
+  type: NodePort
+  selector: { app: frontend }
+  ports:
+    - port: 8000
+      nodePort: 30080

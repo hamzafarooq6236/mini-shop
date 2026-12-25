@@ -1,0 +1,73 @@
+# Local run:  docker compose up --build   ->  http://localhost:8000
+# Jenkins adds `--profile test` to start the Selenium browser next to the app.
+x-service: &service
+  restart: on-failure
+  healthcheck: &health
+    test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/readyz')"]
+    interval: 3s
+    timeout: 5s
+    retries: 20
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: shop
+      POSTGRES_PASSWORD: local-only
+      POSTGRES_DB: shop
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      # Over TCP: the temporary server used during init listens only on the socket.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "shop"]
+      interval: 3s
+      retries: 20
+
+  product-service:
+    <<: *service
+    image: ${PREFIX:-local}/shop-product-service:${TAG:-dev}
+    build: services/product-service
+    environment: &db-env
+      DATABASE_URL: postgresql+psycopg://shop:local-only@db:5432/shop
+    depends_on:
+      db: { condition: service_healthy }
+
+  order-service:
+    <<: *service
+    image: ${PREFIX:-local}/shop-order-service:${TAG:-dev}
+    build: services/order-service
+    environment:
+      <<: *db-env
+      PRODUCT_URL: http://product-service:8000
+    depends_on:
+      product-service: { condition: service_healthy }
+
+  frontend:
+    <<: *service
+    image: ${PREFIX:-local}/shop-frontend:${TAG:-dev}
+    build: services/frontend
+    environment:
+      SECRET_KEY: local-only
+      PRODUCT_URL: http://product-service:8000
+      ORDER_URL: http://order-service:8000
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/healthz')"]
+    depends_on:
+      order-service: { condition: service_healthy }
+
+  selenium:
+    profiles: [test]
+    image: selenium/standalone-chrome:159.0-20261212
+    shm_size: 1g
+    healthcheck:
+      test: ["CMD", "/opt/bin/check-grid.sh", "--host", "0.0.0.0", "--port", "4444"]
+      interval: 3s
+      timeout: 10s
+      retries: 20
+
+volumes:
+  db-data:
