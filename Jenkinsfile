@@ -211,8 +211,10 @@ pipeline {
         unsuccessful {
             // Record why it failed, then leave nothing running.
             sh '''
-                kubectl -n shop get pods,hpa,events || true
-                kubectl -n monitoring get pods || true
+                if minikube status >/dev/null 2>&1; then
+                    kubectl -n shop get pods,hpa,events || true
+                    kubectl -n monitoring get pods || true
+                fi
                 [ ! -x scripts/cleanup.sh ] || scripts/cleanup.sh
             '''
         }

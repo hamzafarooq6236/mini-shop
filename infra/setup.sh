@@ -6,7 +6,17 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 [ "$(id -u)" -eq 0 ] || { echo "run with sudo"; exit 1; }
 : "${GITHUB_REPO:?}" "${DOCKERHUB_USER:?}"
-[ -n "${DOCKERHUB_TOKEN:-}" ] || { read -rsp "DockerHub access token: " DOCKERHUB_TOKEN; echo; }
+# Try the token right away: input is hidden, so a double paste would otherwise only fail in the pipeline.
+token_works() {
+  printf '{"identifier":"%s","secret":"%s"}' "$DOCKERHUB_USER" "$DOCKERHUB_TOKEN" |
+    curl -fsS -o /dev/null -H 'Content-Type: application/json' -d @- https://hub.docker.com/v2/auth/token 2>/dev/null
+}
+until [ -n "${DOCKERHUB_TOKEN:-}" ] && token_works; do
+  [ -z "${DOCKERHUB_TOKEN:-}" ] || echo "DockerHub refused it (${#DOCKERHUB_TOKEN} characters read, a token has about 36). Paste it once."
+  read -rsp "DockerHub access token: " DOCKERHUB_TOKEN
+  echo
+done
+echo "DockerHub accepted the token"
 
 MINIKUBE_VERSION=v1.39.0
 KUBECTL_VERSION=v1.34.13
