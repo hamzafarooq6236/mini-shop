@@ -32,7 +32,7 @@ spec:
     kind: Deployment
     name: product-service
   minReplicas: 2
-  maxReplicas: 4
+  maxReplicas: 5
   metrics:
     - type: Resource
       resource:
@@ -55,7 +55,7 @@ spec:
     kind: Deployment
     name: order-service
   minReplicas: 2
-  maxReplicas: 4
+  maxReplicas: 5
   metrics:
     - type: Resource
       resource:

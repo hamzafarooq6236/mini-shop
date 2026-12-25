@@ -15,6 +15,17 @@ wait_ready() {
   done
 }
 
+# Retry a command for up to a minute: a new pod can be ready before traffic is routed to it.
+wait_for() {
+  local _
+  for _ in $(seq 30); do
+    "$@" >/dev/null 2>&1 && return
+    sleep 2
+  done
+  echo "FAILED after 60s: $*"
+  return 1
+}
+
 # Request the home page 5 times a second in the background, one status code per line.
 start_probe() {
   PROBE_LOG=$(mktemp)

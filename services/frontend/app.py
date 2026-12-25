@@ -22,7 +22,8 @@ def fetch(url):
         res = requests.get(url, timeout=TIMEOUT)
         res.raise_for_status()
         return res.json(), True
-    except requests.RequestException:
+    except requests.RequestException as err:
+        app.logger.warning("GET %s failed: %s", url, err)
         return [], False
 
 
@@ -33,7 +34,8 @@ def submit(url, payload, success):
             flash(success, "success")
         else:
             flash(res.json()["error"], "error")
-    except (requests.RequestException, ValueError, KeyError):
+    except (requests.RequestException, ValueError, KeyError) as err:
+        app.logger.warning("POST %s failed: %s", url, err)
         flash("The service is unavailable, please try again", "error")
     return redirect(url_for("index"))
 

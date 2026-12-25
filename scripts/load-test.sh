@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Measure the application under normal load, heavy load without scaling, and heavy load with
-# autoscaling. Takes about 6 minutes: the autoscaler needs that long to react and settle.
+# autoscaling. Takes about 7 minutes: the autoscaler needs that long to react and settle.
 source "$(dirname "$0")/lib.sh"
-USERS=${USERS:-60}
+USERS=${USERS:-100}
 MIN=2
 MAX=5
 OUT=results/load

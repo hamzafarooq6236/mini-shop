@@ -8,10 +8,14 @@ in_cluster() { # deployment, url -> response body, fetched from inside that pod
 }
 
 {
-  echo "frontend from outside:        $(curl -fsS -o /dev/null -w '%{http_code}' "$URL")"
-  echo "frontend -> product-service:  $(in_cluster frontend http://product-service:8000/readyz)"
-  echo "frontend -> order-service:    $(in_cluster frontend http://order-service:8000/readyz)"
-  echo "order-service -> product-service: $(in_cluster order-service http://product-service:8000/readyz)"
+  wait_for in_cluster frontend http://product-service:8000/readyz
+  echo "frontend -> product-service: ok"
+  wait_for in_cluster frontend http://order-service:8000/readyz
+  echo "frontend -> order-service: ok"
+  wait_for in_cluster order-service http://product-service:8000/readyz
+  echo "order-service -> product-service: ok"
+  wait_for curl -fsS "$URL"
+  echo "web page from outside the cluster: ok"
 
   curl -fsS -o /dev/null -L -d 'product_id=1&quantity=2' "$URL/orders"
   before=$(in_cluster frontend http://order-service:8000/orders)
@@ -20,6 +24,7 @@ in_cluster() { # deployment, url -> response body, fetched from inside that pod
 
   kubectl -n shop delete pod -l app=postgres
   kubectl -n shop rollout status deploy/postgres --timeout=120s
+  wait_for in_cluster frontend http://order-service:8000/orders
   after=$(in_cluster frontend http://order-service:8000/orders)
   [ "$before" = "$after" ] || { echo "FAILED: orders changed after the database restart"; exit 1; }
   echo "orders kept after the database pod was replaced (PV/PVC): ok"

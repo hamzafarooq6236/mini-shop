@@ -354,7 +354,7 @@
         "x": 0,
         "y": 4,
         "w": 8,
-        "h": 8
+        "h": 9
       },
       "fieldConfig": {
         "defaults": {
@@ -366,7 +366,8 @@
             "fillOpacity": 0,
             "showPoints": "never",
             "lineInterpolation": "linear",
-            "spanNulls": false
+            "spanNulls": false,
+            "axisSoftMax": 1
           }
         },
         "overrides": [
@@ -472,7 +473,7 @@
         "x": 8,
         "y": 4,
         "w": 8,
-        "h": 8
+        "h": 9
       },
       "fieldConfig": {
         "defaults": {
@@ -484,7 +485,8 @@
             "fillOpacity": 0,
             "showPoints": "never",
             "lineInterpolation": "linear",
-            "spanNulls": false
+            "spanNulls": false,
+            "axisSoftMax": 1
           }
         },
         "overrides": [
@@ -590,7 +592,7 @@
         "x": 16,
         "y": 4,
         "w": 8,
-        "h": 8
+        "h": 9
       },
       "fieldConfig": {
         "defaults": {
@@ -602,7 +604,8 @@
             "fillOpacity": 0,
             "showPoints": "never",
             "lineInterpolation": "linear",
-            "spanNulls": false
+            "spanNulls": false,
+            "axisSoftMax": 1
           }
         },
         "overrides": [
@@ -706,9 +709,9 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 12,
+        "y": 13,
         "w": 8,
-        "h": 8
+        "h": 9
       },
       "fieldConfig": {
         "defaults": {
@@ -720,7 +723,8 @@
             "fillOpacity": 0,
             "showPoints": "never",
             "lineInterpolation": "stepAfter",
-            "spanNulls": false
+            "spanNulls": false,
+            "axisSoftMax": 1
           },
           "decimals": 0
         },
@@ -825,9 +829,9 @@
       },
       "gridPos": {
         "x": 8,
-        "y": 12,
+        "y": 13,
         "w": 8,
-        "h": 8
+        "h": 9
       },
       "fieldConfig": {
         "defaults": {
@@ -839,7 +843,8 @@
             "fillOpacity": 0,
             "showPoints": "never",
             "lineInterpolation": "linear",
-            "spanNulls": false
+            "spanNulls": false,
+            "axisSoftMax": 1
           },
           "decimals": 0
         },
@@ -944,9 +949,9 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 12,
+        "y": 13,
         "w": 8,
-        "h": 8
+        "h": 9
       },
       "fieldConfig": {
         "defaults": {
@@ -958,7 +963,8 @@
             "fillOpacity": 0,
             "showPoints": "never",
             "lineInterpolation": "stepAfter",
-            "spanNulls": false
+            "spanNulls": false,
+            "axisSoftMax": 1
           },
           "decimals": 0
         },
@@ -1063,7 +1069,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 20,
+        "y": 22,
         "w": 12,
         "h": 11
       },
@@ -1077,7 +1083,8 @@
             "fillOpacity": 0,
             "showPoints": "never",
             "lineInterpolation": "linear",
-            "spanNulls": false
+            "spanNulls": false,
+            "axisSoftMax": 1
           },
           "decimals": 2
         },
@@ -1182,7 +1189,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 20,
+        "y": 22,
         "w": 12,
         "h": 11
       },
@@ -1196,7 +1203,8 @@
             "fillOpacity": 0,
             "showPoints": "never",
             "lineInterpolation": "linear",
-            "spanNulls": false
+            "spanNulls": false,
+            "axisSoftMax": 1
           }
         },
         "overrides": [
@@ -1300,9 +1308,9 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 31,
+        "y": 33,
         "w": 12,
-        "h": 8
+        "h": 9
       },
       "fieldConfig": {
         "defaults": {
@@ -1314,7 +1322,8 @@
             "fillOpacity": 0,
             "showPoints": "never",
             "lineInterpolation": "linear",
-            "spanNulls": false
+            "spanNulls": false,
+            "axisSoftMax": 1
           },
           "decimals": 0
         },
@@ -1419,9 +1428,9 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 31,
+        "y": 33,
         "w": 12,
-        "h": 8
+        "h": 9
       },
       "fieldConfig": {
         "defaults": {
@@ -1433,7 +1442,8 @@
             "fillOpacity": 0,
             "showPoints": "never",
             "lineInterpolation": "stepAfter",
-            "spanNulls": false
+            "spanNulls": false,
+            "axisSoftMax": 1
           },
           "decimals": 0
         },
